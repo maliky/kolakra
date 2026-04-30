@@ -71,15 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         rows = parse_tsv_file(args.strategy_file)
         config = AppConfig.from_env()
         if args.db is not None:
-            config = AppConfig(
-                api_key=config.api_key,
-                api_secret=config.api_secret,
-                database_path=args.db,
-                update_interval_seconds=config.update_interval_seconds,
-                retention_minutes=config.retention_minutes,
-                max_database_mb=config.max_database_mb,
-                live=config.live,
-            )
+            config = config.with_database_path(args.db)
         exchange = DryRunExchange()
         plan = RuntimePlan(strategies=rows, config=config)
         result = asyncio.run(
@@ -111,21 +103,7 @@ def main(argv: list[str] | None = None) -> int:
             row = _select_row(rows, args.row)
             env_config = AppConfig.from_env()
             # Par defaut on force validate=true; --live est volontaire et explicite.
-            config = AppConfig(
-                api_key=env_config.api_key,
-                api_secret=env_config.api_secret,
-                database_path=env_config.database_path,
-                update_interval_seconds=env_config.update_interval_seconds,
-                retention_minutes=env_config.retention_minutes,
-                max_database_mb=env_config.max_database_mb,
-                live=args.live and env_config.live,
-                kraken_rest_url=env_config.kraken_rest_url,
-                kraken_ws_public_url=env_config.kraken_ws_public_url,
-                kraken_ws_private_url=env_config.kraken_ws_private_url,
-                private_call_interval_seconds=(
-                    env_config.private_call_interval_seconds
-                ),
-            )
+            config = env_config.with_live(args.live and env_config.live)
             exchange = KrakenExchange(config, pair=args.pair)
             result = asyncio.run(exchange.submit_order(row.order))
             mode = "live" if config.live else "validate"

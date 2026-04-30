@@ -62,7 +62,7 @@ class KrakenRestClient:
 
     def private_request(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
         if not self.config.api_key or not self.config.api_secret:
-            raise KrakenError("missing KRAKEN_API_KEY or KRAKEN_API_SECRET")
+            raise KrakenError("missing KRAKEN_SPOT_API_KEY or KRAKEN_SPOT_API_SECRET")
 
         self._throttle_private_call()
         nonce = str(int(time.time() * 1000))
