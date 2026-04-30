@@ -1,0 +1,52 @@
+## Summary
+
+  Create a new README.org in the current kolaKraBot repo as the first execution pass. The README will document the repo findings, legacy strategy behavior, nearby
+  host projects, and a decision-complete revival plan for a new Python Kraken bot.
+
+  The revived bot should be built as a new package in this repo, leaving the existing kolaKraBot/ code as historical reference. The first supported strategy input
+  will be the legacy TSV format from Orders/*.tsv.
+
+  ## README.org Contents To Create
+
+  - Project status: current repo is a stale Kraken fork of the older BitMEX bot; no usable git history is present in this checkout.
+  - Legacy behavior: document TSV strategy grammar, linked/hook orders, timeout/pause/retry fields, trailing stop behavior, and existing order shorthand such as M, L,
+    S, SL, LT, MT.
+  - Current code assessment: summarize thread-based architecture using Bargain, Chronos, OrderConditionned, HookOrder, TrailStop, Condition, and PriceObj; mark Kraken
+    bridge modules as unsafe/stale and not suitable for direct patching.
+  - Nearby host references: note kolaBiBot, kolaBitMEXBot, getKrakenOrderBook, kraken-spot, kraken-sample-ws-api-v2-client, and krakenWS2_asyncAPI as references for
+    architecture, REST, WebSocket, and SQLite order-book storage.
+  - Revival target: Python, Kraken, env-based secrets, functional core, asyncio runtime, SQLite rolling memory, non-HFT cadence around one update every 6 seconds.
+
+  ## Implementation Direction For Later Passes
+
+  - Build a new package, tentatively kolakra/, rather than modifying legacy modules in place.
+  - Use pure functional domain code for strategy parsing, order state transitions, trailing-stop math, and linked-order planning.
+  - Use asyncio tasks for market-data WebSocket, private execution events, strategy scheduling, order management, and SQLite retention.
+  - Use Kraken WebSocket v2 for public book data and private execution updates; use REST for add/edit/cancel initially unless WebSocket trading is clearly simpler.
+  - Read credentials from environment, with no secrets committed. Default names should include KRAKEN_API_KEY and KRAKEN_API_SECRET, with compatibility notes for
+    local kraken-spot naming if needed.
+  - Store only short-lived market/order memory in SQLite, targeting a few minutes of data and a hard operational goal below 20 MB.
+
+  ## Later Build Passes
+
+  - Pass 1 after README: create package scaffold, pure data types, legacy TSV parser, fake exchange interface, SQLite schema, and test fixtures using Orders/
+    demo_ada.tsv and Orders/xbt_bk.tsv.
+  - Pass 2: implement async dry-run engine with fake Kraken streams, linked-order orchestration, trailing-stop updates, rolling DB pruning, and CLI entrypoint.
+  - Live Kraken execution remains gated behind explicit dry-run/live mode and available environment credentials.
+
+  ## Test Plan
+
+  - Parser tests for the legacy TSV examples.
+  - Pure tests for price conditions, hook activation, timeout behavior, and trailing-stop tightening.
+  - Fake exchange tests for linked order chains: main order, stop/tail order, cancel/replace or edit flow.
+  - Async integration test with fake book snapshots, book updates, and execution events.
+  - SQLite retention test proving old records are pruned and DB size remains bounded.
+  - CLI dry-run test that runs without Kraken credentials.
+
+  ## Assumptions
+
+  - First execution pass creates only README.org; it does not scaffold code yet.
+  - Existing code is treated as reference material, not production foundation.
+  - The first strategy format is legacy TSV, not a new YAML/TOML/Org format.
+  - Bot cadence defaults to about 10 updates per minute, not high-frequency trading.
+  - Development environment may not contain valid Kraken credentials, so live tests are skipped unless explicitly enabled.
