@@ -1,4 +1,4 @@
-"""Command line entrypoint for the kolakra scaffold."""
+"""Command line entrypoint for the kolakra."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from kolakra.strategy import parse_tsv_file
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kolakra",
-        description="Kraken-focused revival scaffold for kola trading strategies.",
+        description="Kraken-focused for kola trading strategies.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

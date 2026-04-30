@@ -43,7 +43,8 @@ class Exchange(Protocol):
 
 class DryRunExchange:
     """In-memory exchange adapter for parser/runtime development."""
-
+    # > elaborate in french on the docstring above.  exchange adapter ? adapter to severla exachange ?
+    
     def __init__(self) -> None:
         self.submitted: list[SubmittedOrder] = []
         self.events: list[OrderEvent] = []
@@ -63,7 +64,7 @@ class DryRunExchange:
                 raw={"dry_run": True, "order_type": order.order_type},
             )
         )
-        await asyncio.sleep(0)
+        await asyncio.sleep(0)  # > What is the reason for specifying a sleep of  0 ? is this a place holder ?
         return submitted
 
     async def cancel_order(self, client_order_id: str) -> None:
@@ -72,6 +73,8 @@ class DryRunExchange:
             if client_order_id.startswith("dry-")
             else client_order_id
         )
+        # > in this class all is dry. Why have this test then ?
+        
         self.events.append(
             OrderEvent(
                 strategy_name=strategy_name,

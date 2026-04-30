@@ -9,6 +9,7 @@ from pathlib import Path
 
 from kolakra.domain import BookSnapshot, OrderEvent
 
+# > Here I want to use sqlalchemy. So install requirered modules and update this.
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS book_snapshots (
@@ -111,7 +112,9 @@ def prune_old_rows(
 ) -> None:
     current = now or datetime.now(timezone.utc)
     cutoff = current - timedelta(minutes=retention_minutes)
-    cutoff_text = cutoff.isoformat()
+    cutoff_text = cutoff.isoformat()  #> you need to explain this specific functions as for a beginer engineer.
+    # > can even explain the sql syntax such as < ?  if you explain too much I ll tell you adnwyou will adjust.
+    
     connection.execute(
         "DELETE FROM book_snapshots WHERE received_at < ?",
         (cutoff_text,),

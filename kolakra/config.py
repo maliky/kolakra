@@ -6,6 +6,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+# > We need to add a test config with kraken test plateform. maybe coudl be set in the test folder direcelty.
 
 @dataclass(frozen=True)
 class AppConfig:
