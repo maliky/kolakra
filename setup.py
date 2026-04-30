@@ -28,6 +28,7 @@ setup(
             "run_multi_kokra=kolaKraBot.run_multi_kola:main_prg",
             "multi_kokra=kolaKraBot.multi_kola:main_prg",
             "test_kokra=kolaKraBot.tests.test_kola:main_prg",
+            "kolakra=kolakra.cli:main",
         ]
     },
     install_requires=["pandas", "numpy", "websocket_client", "requests",],
