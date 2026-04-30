@@ -18,6 +18,10 @@ class AppConfig:
     retention_minutes: int = 10
     max_database_mb: int = 20
     live: bool = False
+    kraken_rest_url: str = "https://api.kraken.com"
+    kraken_ws_public_url: str = "wss://ws.kraken.com/v2"
+    kraken_ws_private_url: str = "wss://ws-auth.kraken.com/v2"
+    private_call_interval_seconds: float = 1.0
 
     @classmethod
     def from_env(cls) -> "AppConfig":
@@ -37,4 +41,19 @@ class AppConfig:
             max_database_mb=int(os.getenv("KOLAKRA_MAX_DB_MB", "20")),
             live=os.getenv("KOLAKRA_LIVE", "").lower()
             in {"1", "true", "yes", "on"},
+            kraken_rest_url=os.getenv(
+                "KOLAKRA_REST_URL",
+                "https://api.kraken.com",
+            ),
+            kraken_ws_public_url=os.getenv(
+                "KOLAKRA_WS_PUBLIC_URL",
+                "wss://ws.kraken.com/v2",
+            ),
+            kraken_ws_private_url=os.getenv(
+                "KOLAKRA_WS_PRIVATE_URL",
+                "wss://ws-auth.kraken.com/v2",
+            ),
+            private_call_interval_seconds=float(
+                os.getenv("KOLAKRA_PRIVATE_CALL_INTERVAL", "1.0")
+            ),
         )

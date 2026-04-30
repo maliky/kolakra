@@ -31,7 +31,7 @@ setup(
             "kolakra=kolakra.cli:main",
         ]
     },
-    install_requires=["pandas", "numpy", "websocket_client", "requests",],
+    install_requires=["pandas", "numpy", "websocket_client", "requests", "websockets"],
     extras_require={
         "dev": ["mypy", "flake8", "black"],
         "packaging": ["twine"],

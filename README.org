@@ -183,11 +183,33 @@ Implemented dry-run limitations:
 
 ** Pass 3: Kraken integration
 
-- Add Kraken REST adapter for add/edit/cancel/order-status calls.
+- Status: initial guarded implementation is present.
+- Add Kraken REST adapter for add/cancel/order-status calls.
 - Add Kraken WebSocket v2 market-data adapter for order-book snapshots/updates.
-- Add private execution-event subscription.
-- Keep live trading disabled unless explicitly requested by CLI flag.
-- Add rate limiting and defensive logging around all exchange calls.
+- Add private execution-event subscription parser and stream helper.
+- Keep live trading disabled unless explicitly requested by CLI flag and
+  ~KOLAKRA_LIVE=true~.
+- Add a simple private REST throttle via ~KOLAKRA_PRIVATE_CALL_INTERVAL~.
+
+Current pass 3 commands:
+
+- ~python -m kolakra.cli book-once --symbol BTC/USD~
+- ~python -m kolakra.cli kraken-submit Orders/demo_ada.tsv --pair XBTUSD --row SLS0~
+
+The ~kraken-submit~ command runs in Kraken validation mode by default.  A real
+order requires both ~--live~ and ~KOLAKRA_LIVE=true~ so accidental live orders
+are less likely.
+
+Pass 3 limitations still open:
+
+- Legacy relative prices such as ~+~ and ~-~ are not translated into Kraken
+  payload prices yet.
+- Kraken edit-order is not wired yet; cancel/replace remains the safe fallback.
+- The live orchestration loop is still dry-run first.  The REST adapter is
+  available, but it is not yet connected to a full strategy runner.
+- On this host, the available API key reached Kraken but returned
+  ~EGeneral:Permission denied~ for AddOrder validation, so key permissions must
+  be reviewed before private order tests can pass.
 
 * Immediate verification targets
 
