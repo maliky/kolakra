@@ -232,4 +232,4 @@ Pass 3 limitations still open:
 # > Add documentation in french both docstring and inline comments.  This is done on purpose to help me check and follow what was not reviewed as I ll translate or remove comment when code reviewed..  Suppose low exposure to asyncio but faire experience with python in general.
 
 * Notes :
-  # > Update modue to work with python 3.13 
+

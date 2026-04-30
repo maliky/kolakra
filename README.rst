@@ -174,17 +174,8 @@ would recommand doing it as a pip editable module with:
     # install the package from local source
     pip install -e . 
 
-Add you API keys in \`kolaBitMEXBot/kola/secret.py\`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This file it should contain your keys and secrets as for example:
-
-.. code:: example
-
-    LIVE_KEY = "zIKTHISISARANDOMKEYNHII3"
-    LIVE_SECRET = "HUMOI9OkK89aIoXDAND THIS IS A SECRET0KAthnauwKj0"
-    TEST_KEY = "THEn_XATESTgXOcfKEYbuttz"
-    TEST_SECRET = "ANDjmJ3tbACz12VERYnzJS7LONGrPKI3r4uSECRETMU2C4HO"
+Add you API keys i you env
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Write your orders in the `morder.tsv <https://github.com/maliky/kolaBitMEXBot/blob/master/kolaBitMEXBot/morders.tsv>`__
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
