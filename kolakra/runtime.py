@@ -51,7 +51,10 @@ async def run_strategy_dry_loop(
     supply real ticks from asyncio.
     """
 
-    # > You need to comment this a lot more as for a beginner enclined to learn deep / abstract concepts and best practices of async.
+    # Ce bloc initialise un "temps logique" decouple de l'horloge reelle:
+    # - `start` fige l'origine de simulation.
+    # - `current` avance a chaque tick sans `sleep` reel.
+    # Avantage: tests deterministes, reproductibles, et rapides.
     start = started_at or datetime.now(timezone.utc)
     current = now or start
     pending = list(plan.strategies)

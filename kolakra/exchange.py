@@ -41,9 +41,43 @@ class Exchange(Protocol):
         raise NotImplementedError
 
 
+@dataclass(frozen=True)
+class DerivativesRiskSnapshot:
+    """Vue agregee des indicateurs de risque pour un compte derive."""
+
+    available_margin: Decimal
+    position_size: Decimal
+    effective_leverage: Decimal
+    maintenance_margin_buffer: Decimal
+    funding_rate: Decimal
+    liquidation_distance: Decimal
+
+
+class DerivativesExchange(Exchange, Protocol):
+    """Extension optionnelle pour les plateformes de derives."""
+
+    async def risk_snapshot(self, symbol: str) -> DerivativesRiskSnapshot:
+        raise NotImplementedError
+
+    async def place_reduce_only_exit(
+        self,
+        *,
+        symbol: str,
+        side: str,
+        size: Decimal,
+        price: Decimal | None = None,
+    ) -> SubmittedOrder:
+        raise NotImplementedError
+
+
 class DryRunExchange:
-    """In-memory exchange adapter for parser/runtime development."""
-    # > elaborate in french on the docstring above.  exchange adapter ? adapter to severla exachange ?
+    """Adaptateur d'echange en memoire pour developper parser et runtime.
+
+    Ici, "adaptateur" signifie une couche qui expose une interface stable
+    (`Exchange`) alors que l'implementation reelle peut etre Kraken spot,
+    futures, ou un simulateur local. On peut ainsi tester la logique metier
+    sans dependre d'un exchange externe.
+    """
     
     def __init__(self) -> None:
         self.submitted: list[SubmittedOrder] = []
@@ -64,7 +98,10 @@ class DryRunExchange:
                 raw={"dry_run": True, "order_type": order.order_type},
             )
         )
-        await asyncio.sleep(0)  # > What is the reason for specifying a sleep of  0 ? is this a place holder ?
+        # `sleep(0)` cede explicitement la main a la boucle event-loop.
+        # Cela reproduit le comportement cooperatif d'un I/O async reel,
+        # sans introduire de latence artificielle dans les tests.
+        await asyncio.sleep(0)
         return submitted
 
     async def cancel_order(self, client_order_id: str) -> None:
@@ -73,7 +110,8 @@ class DryRunExchange:
             if client_order_id.startswith("dry-")
             else client_order_id
         )
-        # > in this class all is dry. Why have this test then ?
+        # Meme en dry-run, on garde le branchement pour tolerer un id deja
+        # "brut" et eviter un couplage fragile au prefixe `dry-`.
         
         self.events.append(
             OrderEvent(
